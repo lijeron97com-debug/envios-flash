@@ -1,4 +1,5 @@
 from flask import Flask, request, render_template_string
+import os
 
 app = Flask(__name__)
 
@@ -23,73 +24,16 @@ HTML_TEMPLATE = """
     <title>Cotización de Remesa</title>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
     <style>
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: 'Roboto', sans-serif;
-            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-        }
-        .card {
-            background: #ffffff;
-            border-radius: 20px;
-            padding: 40px 50px;
-            width: 350px;
-            text-align: center;
-            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        .card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
-        }
-        h1 {
-            color: #333;
-            font-size: 26px;
-            margin-bottom: 20px;
-        }
-        p {
-            font-size: 20px;
-            color: #555;
-            margin: 15px 0;
-        }
-        input[type=number] {
-            width: 80%;
-            padding: 10px;
-            margin-top: 10px;
-            border-radius: 10px;
-            border: 1px solid #ccc;
-            font-size: 16px;
-        }
-        button {
-            margin-top: 20px;
-            padding: 12px 25px;
-            font-size: 16px;
-            border-radius: 10px;
-            border: none;
-            background: linear-gradient(to right, #ffb347, #ffcc33);
-            color: #fff;
-            font-weight: bold;
-            cursor: pointer;
-            transition: background 0.3s ease;
-        }
-        button:hover {
-            background: linear-gradient(to right, #ffcc33, #ffb347);
-        }
-        .result {
-            margin-top: 25px;
-            padding: 15px;
-            background: #f7f7f7;
-            border-radius: 15px;
-            box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
-        }
-        .result span {
-            font-weight: bold;
-            color: #333;
-        }
+        body {margin:0; padding:0; font-family:'Roboto',sans-serif; background:linear-gradient(135deg,#6a11cb 0%,#2575fc 100%); display:flex; justify-content:center; align-items:center; height:100vh;}
+        .card {background:#fff; border-radius:20px; padding:40px 50px; width:350px; text-align:center; box-shadow:0 15px 30px rgba(0,0,0,0.2); transition:transform 0.3s ease, box-shadow 0.3s ease;}
+        .card:hover {transform:translateY(-10px); box-shadow:0 25px 50px rgba(0,0,0,0.3);}
+        h1 {color:#333; font-size:26px; margin-bottom:20px;}
+        p {font-size:20px; color:#555; margin:15px 0;}
+        input[type=number] {width:80%; padding:10px; margin-top:10px; border-radius:10px; border:1px solid #ccc; font-size:16px;}
+        button {margin-top:20px; padding:12px 25px; font-size:16px; border-radius:10px; border:none; background:linear-gradient(to right,#ffb347,#ffcc33); color:#fff; font-weight:bold; cursor:pointer; transition:background 0.3s ease;}
+        button:hover {background:linear-gradient(to right,#ffcc33,#ffb347);}
+        .result {margin-top:25px; padding:15px; background:#f7f7f7; border-radius:15px; box-shadow:inset 0 2px 5px rgba(0,0,0,0.1);}
+        .result span {font-weight:bold; color:#333;}
     </style>
 </head>
 <body>
@@ -125,4 +69,6 @@ def cotizar():
     return render_template_string(HTML_TEMPLATE, monto_clp=monto_clp, monto_a_recibir=monto_a_recibir)
 
 if __name__ == "__main__":
-    app.run(debug=True, port=5000)
+    # Render asigna el puerto automáticamente
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)
