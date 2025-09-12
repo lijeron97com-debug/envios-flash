@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Envíos Flash</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #00b09b, #96c93d);
+            color: #333;
+            text-align: center;
+            padding: 30px;
+        }
+        h1 {
+            font-size: 2.5em;
+            color: white;
+        }
+        form {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            max-width: 400px;
+            margin: auto;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        input, select, button {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            font-size: 1em;
+        }
+        button {
+            background: #25D366;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background: #128C7E;
+        }
+        .resultado {
+            margin-top: 20px;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #222;
+        }
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            background: #25D366;
+            color: white;
+            font-size: 1.2em;
+            font-weight: bold;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            margin-top: 20px;
+        }
+        .whatsapp-btn img {
+            width: 25px;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🌎 Envíos Flash</h1>
+
+    <form method="POST">
+        <label for="pais">Selecciona el país de origen:</label>
+        <select name="pais" id="pais" required>
+            <option value="CLP">Peso Chileno (CLP)</option>
+            <option value="ARS">Peso Argentino (ARS)</option>
+        </select>
+
+        <label for="monto">Ingresa el monto:</label>
+        <input type="number" name="monto" id="monto" required>
+
+        <button type="submit">Calcular</button>
+    </form>
+
+    {% if resultado %}
+    <div class="resultado">
+        💵 El cliente recibirá: <strong>{{ resultado }} BOB</strong>
+    </div>
+    {% endif %}
+
+    <a class="whatsapp-btn" href="https://wa.me/56984428001" target="_blank">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+        Contáctanos en WhatsApp
+    </a>
+</body>
+</html>
